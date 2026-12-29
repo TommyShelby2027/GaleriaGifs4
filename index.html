@@ -3,647 +3,415 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WRS | Digital Design</title>
+<title>WRS | Galeria Criativa</title>
 <style>
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
-
-:root{
-  --ink:#251b2b;
-  --muted:#897d8d;
-  --paper:#fffaf5;
-  --paper-2:#f5eee8;
-  --plum:#512b4d;
-  --berry:#a83e68;
-  --coral:#ed795f;
-  --line:#eadde3;
-  --shadow:0 22px 60px rgba(55,25,48,.12);
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;height:100%;font-family:'DM Sans',sans-serif;color:var(--ink);overflow:hidden}
-body{background:#f3e9e4}
-button{font:inherit}
-.bg-glow{
-  position:fixed;inset:0;z-index:-2;
-  background:
-    radial-gradient(circle at 12% 15%,rgba(237,121,95,.23),transparent 28%),
-    radial-gradient(circle at 88% 82%,rgba(168,62,104,.18),transparent 30%),
-    linear-gradient(135deg,#f7eee8,#eee1e6 55%,#f8f1e9);
-}
-.bg-glow:after{
-  content:"";position:absolute;inset:0;opacity:.22;pointer-events:none;
-  background-image:radial-gradient(#8c536f 0.7px,transparent .7px);
-  background-size:18px 18px;
-}
-@keyframes splashGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes floating{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes songScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-@keyframes marquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
-@keyframes softPulse{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:.9;transform:scale(1.03)}}
-
-#splash-screen{
-  position:fixed;inset:0;display:flex;justify-content:center;align-items:center;
-  overflow:hidden;z-index:100;background:linear-gradient(135deg,#241a2b,#512b4d,#a83e68);
-  background-size:250% 250%;animation:splashGradient 12s ease infinite;
-  transition:opacity .7s ease,visibility .7s ease,transform .7s ease;
-}
-#splash-screen:before,#splash-screen:after{
-  content:"";position:absolute;width:min(78vw,660px);height:min(78vw,660px);
-  border:1px solid rgba(255,250,245,.18);border-radius:50%;
-  animation:softPulse 6s ease-in-out infinite;pointer-events:none;
-}
-#splash-screen:after{width:min(55vw,460px);height:min(55vw,460px);animation-delay:1s}
-.splash-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:22px;padding:30px;text-align:center}
-.splash-mark{
-  width:100px;height:100px;border-radius:30px;display:grid;place-items:center;
-  background:linear-gradient(145deg,#fffaf5,#edcbd2);box-shadow:0 18px 55px rgba(0,0,0,.2);
-  transform:rotate(-8deg);animation:floating 4s ease-in-out infinite;
-}
-.splash-mark span{font-family:'Playfair Display',serif;font-size:3.1rem;font-weight:800;color:var(--plum);transform:rotate(8deg)}
-.splash-caption{font-size:.68rem;letter-spacing:5px;text-transform:uppercase;color:#f8e9ee;margin:0}
-.btn-enter{
-  padding:15px 42px;border:0;border-radius:999px;background:var(--coral);color:#fff;
-  cursor:pointer;font-size:.78rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;
-  box-shadow:0 10px 28px rgba(237,121,95,.35);transition:.25s;
-}
-.btn-enter:hover{transform:translateY(-3px);background:#f18a72;box-shadow:0 15px 35px rgba(237,121,95,.45)}
-.loaded #splash-screen{opacity:0;visibility:hidden;transform:scale(1.04)}
-
-.wrapper{display:flex;width:700vw;height:100vh;align-items:stretch;transition:transform .65s cubic-bezier(.65,0,.35,1)}
-.page{width:100vw;height:100vh;flex-shrink:0;display:flex;justify-content:center;align-items:center;padding:34px 4vw;box-sizing:border-box}
-.container{
-  width:min(1240px,94vw);height:min(880px,88vh);max-width:none;padding:30px 34px;
-  display:flex;flex-direction:column;position:relative;overflow:hidden;text-align:left;
-  background:rgba(255,250,245,.94);border:1px solid rgba(255,255,255,.9);
-  border-radius:28px;box-shadow:var(--shadow);
-}
-.container:before{content:"";position:absolute;left:0;top:0;width:100%;height:7px;background:linear-gradient(90deg,var(--plum),var(--berry),var(--coral))}
-.header-main{
-  display:flex;align-items:center;justify-content:flex-start;gap:18px;
-  margin:0 0 22px;padding:4px 4px 20px;border-bottom:1px solid var(--line);min-height:90px;
-}
-.user-photo{width:74px;height:74px;border-radius:22px;object-fit:cover;border:4px solid #fff;box-shadow:0 7px 20px rgba(81,43,77,.17);padding:0;flex-shrink:0}
-.main-title{
-  margin:0;font-family:'Playfair Display',serif;font-size:2.45rem;letter-spacing:2px;
-  line-height:1;color:var(--plum);background:none;-webkit-text-fill-color:initial;animation:none;
-}
-.header-main span{font-size:.65rem!important;color:var(--berry)!important;letter-spacing:2px!important;text-shadow:none!important;font-weight:800!important;margin-top:6px!important}
-.content-scroll{overflow-y:auto;flex-grow:1;padding:12px 8px 18px;scrollbar-width:thin;scrollbar-color:#c58a9e transparent}
-.content-scroll::-webkit-scrollbar{width:6px}
-.content-scroll::-webkit-scrollbar-thumb{background:#c58a9e;border-radius:20px}
-.container>h2{
-  font-family:'Playfair Display',serif;font-size:1.65rem!important;letter-spacing:.5px;
-  color:var(--plum);padding:4px 2px 18px;margin:2px 0 8px;border-bottom:1px solid var(--line);
-}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:10px 2px}
-.item{
-  min-height:145px;width:100%;aspect-ratio:auto;padding:22px;border-radius:20px;
-  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
-  position:relative;overflow:hidden;text-align:left;cursor:pointer;
-  background:linear-gradient(145deg,#f4e4e8,#fff5ed);border:1px solid #ead5dd;
-  box-shadow:0 8px 20px rgba(81,43,77,.05);transition:transform .25s,box-shadow .25s;
-}
-.item:nth-child(2n){background:linear-gradient(145deg,#f7e8df,#fff8ef)}
-.item:nth-child(3n){background:linear-gradient(145deg,#eadde9,#faf2f5)}
-.item:before{
-  content:"";position:absolute;width:145px;height:145px;right:-42px;top:-52px;
-  border:1px solid rgba(168,62,104,.2);border-radius:50%;
-  box-shadow:0 0 0 15px rgba(168,62,104,.035),0 0 0 30px rgba(168,62,104,.025);
-}
-.item:after{content:"↗";position:absolute;right:20px;bottom:18px;color:var(--berry);font-size:1.2rem;font-weight:700}
-.item strong{font-size:1.05rem;letter-spacing:1px;color:var(--plum);z-index:1}
-.item span{font-size:.65rem;color:var(--muted);letter-spacing:1px;margin-top:6px;z-index:1}
-.item:hover{transform:translateY(-5px);box-shadow:0 16px 28px rgba(81,43,77,.13);border-color:#d8a8b8}
-.item-player{
-  min-height:112px!important;height:auto!important;width:100%!important;margin-top:12px!important;
-  display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;
-  border-radius:18px!important;background:#f1e4e8!important;border:1px solid #e5cbd5!important;
-  color:var(--plum)!important;-webkit-text-fill-color:var(--plum)!important;animation:none!important;
-}
-.item-player strong{color:var(--plum)}
-#music-player{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:0;background:transparent;border:0;box-sizing:border-box}
-.song-marquee-container{position:relative;display:block;width:min(100%,560px);height:30px;min-height:30px;margin:0 auto 2px;overflow:hidden;white-space:nowrap;box-sizing:border-box;background:#fffaf5;border:1px solid #e6cbd5;border-radius:999px}
-#current-song{position:absolute;top:0;left:0;display:inline-block;width:max-content;white-space:nowrap;padding-left:100%;line-height:28px;color:var(--plum);-webkit-text-fill-color:var(--plum);font-size:.75rem;font-weight:700;animation:songScroll 14s linear infinite}
-.player-controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px}
-.p-btn{
-  padding:6px 13px;margin:0 2px;border:0;border-radius:999px;background:var(--plum)!important;
-  color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:.68rem;font-weight:700;cursor:pointer;animation:none!important;
-}
-.p-btn:hover{background:var(--berry)!important}
-.gif-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:15px;margin:14px 0 24px;justify-items:stretch}
-.gif-card{
-  width:auto;min-width:0;padding:9px;background:#fff;border:1px solid var(--line);
-  border-radius:16px;transition:.25s;cursor:pointer;box-shadow:0 5px 15px rgba(81,43,77,.045);
-}
-.gif-img-box{
-  width:100%;height:105px;border-radius:11px;background:var(--paper-2);
-  border:1px solid #eee1e5;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:4px;transition:.25s;
-}
-.gif-img-box img{max-width:100%;max-height:100%;object-fit:contain}
-.gif-card span{font-size:.65rem;color:var(--muted);letter-spacing:.7px;margin-top:7px;display:block;text-transform:uppercase}
-.gif-card:hover{border-color:#d49bad;transform:translateY(-4px);box-shadow:0 12px 24px rgba(81,43,77,.12)}
-.gif-card:hover .gif-img-box{background:#f8edf0}
-.marquee-box{background:#f2e3e8;border-top:1px solid #e7cbd5;border-bottom:1px solid #e7cbd5;padding:7px 0;margin:20px 0 10px;overflow:hidden;white-space:nowrap;border-radius:8px;flex-shrink:0}
-.marquee-text{display:inline-block;animation:marquee 12s linear infinite;font-size:.68rem;font-weight:800;color:var(--berry);text-transform:uppercase;letter-spacing:2px}
-.pcback-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;align-items:start;padding:12px 2px}
-.pcback-card{width:100%;max-width:none;padding:10px;background:#fff;border:1px solid var(--line);border-radius:18px;box-sizing:border-box;transition:.25s;cursor:pointer;box-shadow:0 5px 15px rgba(81,43,77,.045);text-align:center}
-.pcback-img-box{width:100%;height:175px;display:flex;align-items:center;justify-content:center;background:var(--paper-2);border:1px solid #eee1e5;border-radius:12px;overflow:hidden;margin-bottom:8px;transition:.25s}
-.pcback-img-box img{width:100%;height:100%;object-fit:contain;display:block}
-.pcback-card>span{font-size:.7rem;color:var(--muted);letter-spacing:.8px;display:block;padding:5px}
-.pcback-card:hover{border-color:#d49bad;transform:translateY(-4px);box-shadow:0 14px 25px rgba(81,43,77,.12)}
-.pcback-card:hover .pcback-img-box{background:#f8edf0}
-.btn-back{
-  margin-top:14px;align-self:flex-start;background:var(--plum)!important;border:0!important;
-  color:#fff!important;-webkit-text-fill-color:#fff!important;border-radius:999px;padding:11px 25px;
-  cursor:pointer;font-size:.72rem;font-weight:800;letter-spacing:1px;transition:.2s;flex-shrink:0;
-}
-.btn-back:hover{background:var(--berry)!important;transform:translateX(-3px)}
-#zoom-overlay{position:fixed;inset:0;width:100%;height:100%;background:rgba(31,19,32,.92);display:none;justify-content:center;align-items:center;z-index:1000;cursor:zoom-out;backdrop-filter:blur(8px)}
-#zoom-overlay img{max-width:90%;max-height:90%;border-radius:18px;border:5px solid #fffaf5;box-shadow:0 20px 70px rgba(0,0,0,.4)}
-.footer-credits{position:fixed;bottom:9px;width:100%;text-align:center;z-index:90;pointer-events:none}
-.footer-text{font-size:.66rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--plum);background:none;-webkit-text-fill-color:var(--plum);animation:none;text-shadow:0 1px 0 rgba(255,255,255,.8)}
-.copy-alert{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fffaf5;border:2px solid var(--berry);padding:25px 40px;border-radius:18px;z-index:10000;text-align:center;box-shadow:0 15px 50px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .3s}
-.copy-alert.show{opacity:1}
-.copy-alert h3{margin:0;font-size:1rem;color:var(--plum);font-weight:900;letter-spacing:1px}
-.copy-alert p{font-size:.6rem;color:var(--muted);margin:10px 0 0;letter-spacing:1px}
-@media(max-width:760px){
-  .page{padding:16px 3vw}
-  .container{width:94vw;height:86vh;padding:22px 17px;border-radius:22px}
-  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .item{min-height:112px;padding:16px}
-  .main-title{font-size:1.8rem}
-  .pcback-list{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
-  .pcback-img-box{height:135px}
-  .gif-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px}
-  .gif-img-box{height:85px}
-}
-@media(max-width:420px){
-  .container{padding:18px 12px}
-  .header-main{gap:12px;min-height:75px}
-  .user-photo{width:58px;height:58px;border-radius:17px}
-  .main-title{font-size:1.45rem}
-  .gallery-grid{gap:9px}
-  .item{min-height:100px;padding:13px}
-  .item strong{font-size:.82rem}
-  .pcback-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pcback-img-box{height:110px}
-  .container>h2{font-size:1.3rem!important}
-}
-@media(max-height:650px){
-  .container{height:84vh;padding-top:16px;padding-bottom:16px}
-  .item{min-height:95px}
-  .header-main{margin-bottom:12px}
-}
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#080d0c;--panel:#101917;--panel2:#15221e;--line:#263a33;--text:#eff8f1;--muted:#8da49a;--green:#b6f36b;--mint:#70d6ae;--lime:#d9ff91;--shadow:0 25px 70px #0008}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}body{background-image:radial-gradient(ellipse at 78% 0%,#19382b 0,transparent 35%),radial-gradient(ellipse at 0% 100%,#10251e 0,transparent 38%);background-attachment:fixed}button{font:inherit;color:inherit}
+button:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.app-shell{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1680px;margin:auto}
+.sidebar{height:100vh;position:sticky;top:0;border-right:1px solid var(--line);padding:28px 20px;display:flex;flex-direction:column;background:#09110fe8;backdrop-filter:blur(18px);z-index:10}
+.brand{display:flex;align-items:center;gap:13px;padding:4px 8px 32px;border-bottom:1px solid var(--line)}
+.brand-mark{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:var(--green);color:#0b160e;font-family:'Space Grotesk';font-size:20px;font-weight:900;box-shadow:0 0 28px #b6f36b35}
+.brand b{display:block;font-family:'Space Grotesk';letter-spacing:2px;font-size:15px}.brand small{color:var(--muted);font-size:10px;letter-spacing:2px}
+.nav-label{font-size:9px;letter-spacing:2px;color:#62796e;font-weight:800;margin:30px 10px 12px}
+.nav-list{display:grid;gap:6px}.nav-link{border:0;background:transparent;text-align:left;padding:13px 12px;border-radius:11px;display:flex;align-items:center;gap:12px;color:#9db0a6;cursor:pointer;font-size:12px;font-weight:700;transition:.2s}
+.nav-link span:first-child{width:25px;height:25px;border:1px solid #33483e;border-radius:8px;display:grid;place-items:center;font-size:10px;color:var(--green)}
+.nav-link:hover,.nav-link.active{background:#18271f;color:var(--green)}.nav-link.active span:first-child{background:var(--green);color:#102015;border-color:var(--green)}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding:20px 8px 4px}.profile-row{display:flex;align-items:center;gap:11px}.profile-row img{width:38px;height:38px;border-radius:12px;object-fit:cover}.profile-row b{display:block;font-size:11px}.profile-row small{color:var(--muted);font-size:9px}
+.main-area{min-width:0;padding:30px clamp(18px,4vw,62px) 38px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.crumb{color:var(--muted);font-size:11px;letter-spacing:1.5px;font-weight:700}.status-pill{border:1px solid #35523e;background:#14231a;color:var(--green);border-radius:99px;padding:8px 13px;font-size:9px;letter-spacing:1.4px;font-weight:800}.status-pill:before{content:"";display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:8px;box-shadow:0 0 10px var(--green)}
+.view{display:none;animation:appear .35s ease}.view.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.welcome-panel{min-height:320px;border:1px solid #35513e;border-radius:24px;overflow:hidden;position:relative;background:linear-gradient(110deg,#14251c,#172b22 55%,#1c3829);display:flex;align-items:center;padding:clamp(25px,5vw,65px);box-shadow:var(--shadow)}
+.welcome-panel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 45%,#b6f36b08),repeating-linear-gradient(135deg,transparent 0 28px,#ffffff04 29px 30px);pointer-events:none}
+.welcome-copy{position:relative;z-index:2;max-width:570px}.eyebrow{color:var(--green);font-size:9px;font-weight:900;letter-spacing:3px}.welcome-copy h1{font:700 clamp(40px,6vw,72px)/.98 'Space Grotesk';letter-spacing:-3px;margin:18px 0}.welcome-copy h1 em{font-style:normal;color:var(--green)}.welcome-copy p{max-width:390px;color:#a8bdb0;line-height:1.7;font-size:13px;margin:0 0 25px}
+.primary-btn{border:0;border-radius:9px;padding:14px 18px;background:var(--green);color:#102014;font-size:10px;letter-spacing:1.4px;font-weight:900;cursor:pointer;display:flex;gap:22px;align-items:center;transition:.2s}.primary-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #b6f36b30}
+.welcome-art{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:min(36vw,340px);aspect-ratio:1;display:grid;place-items:center;opacity:.95}.orbit{position:absolute;border:1px solid #b6f36b44;border-radius:50%;inset:5%;transform:rotate(-25deg) scaleY(.55)}.orbit-two{inset:17%;transform:rotate(55deg) scaleY(.7);border-color:#70d6ae55}.art-core{width:43%;aspect-ratio:1;border-radius:28%;display:grid;place-items:center;background:linear-gradient(145deg,#d9ff91,#70d6ae);color:#0b1b12;font:900 clamp(28px,4vw,48px) 'Space Grotesk';box-shadow:0 0 70px #b6f36b50;transform:rotate(-12deg)}.art-core span{font-size:.38em;margin-left:3px}.spark{position:absolute;color:var(--lime);font-style:normal;font-size:28px}.s1{top:10%;left:18%}.s2{right:8%;top:35%;font-size:40px}.s3{bottom:8%;left:40%}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin:38px 0 17px}.section-heading h2{font:600 23px 'Space Grotesk';margin:7px 0 0}.section-count{font-size:9px;letter-spacing:2px;color:var(--muted)}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.category-tile{position:relative;text-align:left;min-height:150px;padding:19px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#14201c,#101715);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;transition:.25s;overflow:hidden}.category-tile:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #b6f36b19;border-radius:50%;right:-40px;top:-45px;box-shadow:0 0 0 15px #b6f36b08,0 0 0 30px #b6f36b05}.category-tile:hover{border-color:#7fae5c;transform:translateY(-4px);background:#19291f}.tile-number{font-size:8px;color:var(--green);letter-spacing:1.7px;font-weight:800}.category-tile strong{font:700 21px 'Space Grotesk';margin-top:18px}.category-tile small{color:var(--muted);font-size:10px;margin-top:5px}.category-tile>b{position:absolute;right:17px;bottom:16px;color:var(--green);font-size:18px}
+.home-player{margin-top:18px;border:1px solid var(--line);border-radius:15px;background:#101a16;padding:16px 19px;display:grid;grid-template-columns:190px minmax(100px,1fr) auto;gap:20px;align-items:center}.player-label{display:flex;align-items:center;gap:10px}.music-icon{width:37px;height:37px;border-radius:11px;background:#213a2a;color:var(--green);display:grid;place-items:center;font-size:20px}.player-label b,.player-label small{display:block}.player-label b{font-size:9px;letter-spacing:1px}.player-label small{font-size:8px;color:var(--muted);margin-top:4px;letter-spacing:1px}.track-info{min-width:0}#current-song{display:block;color:#c4d5ca;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:9px}.track-line{height:3px;background:#2b3a32;border-radius:4px;overflow:hidden}.track-line span{display:block;width:0;height:100%;background:var(--green)}.player-controls{display:flex;align-items:center;gap:6px}.player-controls button{border:1px solid #34483b;background:#17231d;border-radius:7px;padding:8px 10px;color:#d8e7dc;font-size:9px;cursor:pointer}.player-controls button:hover{border-color:var(--green);color:var(--green)}.player-controls .play-control{background:var(--green);color:#102014;border-color:var(--green);font-weight:900}
+.view-top{display:flex;justify-content:space-between;align-items:end;padding:22px 0 24px;border-bottom:1px solid var(--line);margin-bottom:20px}.view-top h1{font:700 clamp(30px,4vw,46px) 'Space Grotesk';margin:8px 0 5px;letter-spacing:-1.5px}.view-top p{margin:0;color:var(--muted);font-size:12px}.view-index{text-align:right;color:#6d8578;font-size:8px;letter-spacing:2px;line-height:1.8}.view-index b{font:700 27px 'Space Grotesk';color:var(--green)}
+.assets-scroll{max-height:calc(100vh - 255px);overflow:auto;padding:2px 5px 20px 1px;scrollbar-width:thin;scrollbar-color:#45634d transparent}.collection-block{margin-bottom:27px}.collection-heading{display:flex;align-items:end;gap:13px;margin:18px 0 13px}.collection-heading h3{font:600 18px 'Space Grotesk';margin:0}.collection-rule{height:1px;background:var(--line);flex:1;margin-bottom:5px}
+.asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}.gif-assets{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}.asset-card{min-width:0;border:1px solid #283c32;border-radius:13px;background:#111b17;padding:8px;text-align:left;cursor:pointer;transition:.22s;overflow:hidden}.asset-card:hover{transform:translateY(-4px);border-color:#83b75d;box-shadow:0 12px 25px #0005}.asset-visual{height:155px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px;background:linear-gradient(145deg,#1c2a23,#0b110f);position:relative}.gif-assets .asset-visual{height:125px}.asset-visual img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}.asset-visual.empty:after{content:"ADICIONE O LINK";font-size:9px;letter-spacing:1.5px;color:#688173;font-weight:800}.asset-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 3px 3px;color:#b7c8bd;font-size:10px}.asset-meta b{color:var(--green);font-size:14px}
+.back-home{margin-top:16px;border:1px solid #3c5845;border-radius:8px;background:transparent;color:var(--green);padding:11px 15px;font-size:9px;font-weight:900;letter-spacing:1.3px;cursor:pointer}.back-home:hover{background:#1a2b20}
+#zoom-overlay{position:fixed;inset:0;background:#030706ed;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;z-index:1000;padding:30px;cursor:zoom-out}#zoom-overlay.open{display:flex}#zoomed-img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 80px #000}.zoom-close{position:absolute;top:25px;right:28px;border:1px solid #52695b;background:#14221a;color:var(--green);border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer}
+.footer{text-align:center;padding:30px 0 5px;color:#62776b;font-size:9px;letter-spacing:1.6px}
+.copy-alert{position:fixed;z-index:2000;top:50%;left:50%;transform:translate(-50%,-50%);padding:20px 28px;border:1px solid var(--green);border-radius:12px;background:#14221b;color:var(--green);font-size:12px;font-weight:900;letter-spacing:1px;opacity:0;pointer-events:none;transition:.2s}.copy-alert.show{opacity:1}
+@media(max-width:1000px){.app-shell{grid-template-columns:210px minmax(0,1fr)}.sidebar{padding:22px 13px}.home-player{grid-template-columns:1fr 1.3fr}.player-controls{grid-column:1/-1;justify-content:flex-end}.welcome-art{right:2%;opacity:.6}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.app-shell{display:block;padding-bottom:75px}.sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:68px;padding:7px 8px;border-right:0;border-top:1px solid var(--line);background:#09110ff2;display:block}.brand,.nav-label,.sidebar-bottom{display:none}.nav-list{display:flex;justify-content:space-around;gap:2px;height:100%}.nav-link{flex:1;justify-content:center;flex-direction:column;gap:3px;padding:4px 2px;font-size:8px;border-radius:8px}.nav-link span:first-child{width:22px;height:22px;font-size:9px}.main-area{padding:18px 15px 25px}.topbar{margin-bottom:17px}.welcome-panel{min-height:290px;padding:25px 22px}.welcome-copy{max-width:75%}.welcome-copy h1{font-size:43px}.welcome-copy p{font-size:11px}.welcome-art{width:210px;right:-55px;opacity:.35}.category-grid{gap:9px}.category-tile{min-height:130px;padding:14px}.category-tile strong{font-size:17px;margin-top:14px}.category-tile small{font-size:9px;max-width:90%}.home-player{display:flex;flex-wrap:wrap;gap:12px;padding:14px}.player-label{width:100%}.track-info{flex:1;min-width:100px}.player-controls{width:100%;justify-content:space-between}.assets-scroll{max-height:none;overflow:visible}.asset-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gif-assets{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.asset-visual{height:135px}.gif-assets .asset-visual{height:92px}.asset-card{padding:6px}.asset-meta{font-size:9px;padding:8px 2px 2px}.view-top{padding-top:12px}.view-index{font-size:7px}.view-index b{font-size:22px}.footer{padding-bottom:10px}}
+@media(max-width:390px){.gif-assets{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-copy{max-width:88%}.welcome-art{right:-95px}.category-tile{min-height:120px}}
 </style>
 </head>
-
 <body>
-
-<div class="bg-glow"></div>
-
-<div id="zoom-overlay" onclick="closeZoom()">
-<img id="zoomed-img" src="">
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">W.</div><div><b>WRS STUDIO</b><small>DIGITAL COLLECTION</small></div></div>
+  <div class="nav-label">MENU PRINCIPAL</div>
+  <nav class="nav-list">
+    <button class="nav-link active" data-view="home" onclick="showView('home')"><span>⌂</span>INÍCIO</button>
+    <button class="nav-link" data-view="gifs" onclick="showView('gifs')"><span>✧</span>GIFS</button>
+    <button class="nav-link" data-view="fundos" onclick="showView('fundos')"><span>▧</span>FUNDOS</button>
+    <button class="nav-link" data-view="pstyle-gif" onclick="showView('pstyle-gif')"><span>✦</span>PSTYLE GIF</button>
+    <button class="nav-link" data-view="pstyle-static" onclick="showView('pstyle-static')"><span>◈</span>PSTYLE</button>
+    <button class="nav-link" data-view="pcback-gif" onclick="showView('pcback-gif')"><span>▤</span>PCBACK GIF</button>
+    <button class="nav-link" data-view="pcback-static" onclick="showView('pcback-static')"><span>▣</span>PCBACK</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="profile-row"><img src="https://i.imgur.com/Z8OtVir.jpeg" alt="Perfil"><div><b>GALERIA EXCLUSIVA</b><small>ID: 1533393338</small></div></div></div>
+</aside>
+<main class="main-area">
+  <div class="topbar"><span class="crumb">WRS STUDIO <span style="color:#52685b">/</span> <span id="crumb-current">INÍCIO</span></span><span class="status-pill">ACERVO ONLINE</span></div>
+  <section class="view active" id="view-home">
+  <div class="welcome-panel">
+    <div class="welcome-copy"><span class="eyebrow">CENTRAL DE CRIAÇÃO</span><h1>Explore a<br><em>sua galeria.</em></h1>
+    <p>Uma coleção de animações, fundos e estilos para personalizar seu espaço.</p>
+    <button class="primary-btn" onclick="showView('gifs')">EXPLORAR GALERIA <span>↗</span></button></div>
+    <div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-core">W<span>RS</span></div><i class="spark s1">✦</i><i class="spark s2">✧</i><i class="spark s3">✦</i></div>
+  </div>
+  <div class="section-heading"><div><span class="eyebrow">BIBLIOTECA</span><h2>Escolha uma coleção</h2></div><span class="section-count">06 CATEGORIAS</span></div>
+  <div class="category-grid">
+    <button class="category-tile tile-feature" onclick="showView('gifs')"><span class="tile-number">01 / ANIMAÇÃO</span><strong>GIFS</strong><small>After Effects, Blufftiler, Photoscape e Canva</small><b>↗</b></button>
+    <button class="category-tile" onclick="showView('fundos')"><span class="tile-number">02 / IMAGENS</span><strong>FUNDOS</strong><small>Imagens para personalizar</small><b>↗</b></button>
+    <button class="category-tile" onclick="showView('pstyle-gif')"><span class="tile-number">03 / ANIMAÇÃO</span><strong>PSTYLE GIF</strong><small>Estilos em movimento</small><b>↗</b></button>
+    <button class="category-tile" onclick="showView('pstyle-static')"><span class="tile-number">04 / ESTÁTICO</span><strong>PSTYLE</strong><small>Estilos em imagem</small><b>↗</b></button>
+    <button class="category-tile" onclick="showView('pcback-gif')"><span class="tile-number">05 / ANIMAÇÃO</span><strong>PCBACK GIF</strong><small>Fundos animados</small><b>↗</b></button>
+    <button class="category-tile" onclick="showView('pcback-static')"><span class="tile-number">06 / ESTÁTICO</span><strong>PCBACK</strong><small>Fundos em imagem</small><b>↗</b></button>
+  </div>
+  <div class="home-player">
+    <div class="player-label"><span class="music-icon">♫</span><div><b>AMBIENTE SONORO</b><small>PLAYLIST DA GALERIA</small></div></div>
+    <div class="track-info"><span id="current-song">---</span><div class="track-line"><span id="track-progress"></span></div></div>
+    <div class="player-controls"><button onclick="prevSong()" aria-label="Anterior">Ⅱ◀</button><button class="play-control" id="play-btn" onclick="playPause()">PAUSAR</button><button onclick="nextSong()" aria-label="Próxima">▶Ⅱ</button><button id="vol-btn" onclick="toggleVolume()">VOL 100%</button></div>
+  </div>
+</section><section class="view" id="view-gifs">
+      <div class="view-top"><div><span class="eyebrow">BIBLIOTECA / GIFS</span><h1>GIFS</h1><p>Animações e modelos</p></div><span class="view-index">COLLECTION<br><b>30</b></span></div>
+      <div class="assets-scroll"><div class="collection-block"><div class="collection-heading"><span class="eyebrow">COLEÇÃO</span><h3>AfterEffects</h3><span class="collection-rule"></span></div><div class="asset-grid gif-assets"><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="After - 1">
+      <span class="asset-visual"><img src="https://i.imgur.com/kv1EWDW.gif" alt="After - 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>After - 1</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="After - 2">
+      <span class="asset-visual"><img src="https://i.imgur.com/FIulKIF.gif" alt="After - 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>After - 2</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="After - 3">
+      <span class="asset-visual"><img src="https://i.imgur.com/qLhMZAE.gif" alt="After - 3" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>After - 3</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="After - 4">
+      <span class="asset-visual"><img src="https://i.imgur.com/R9nl6Ch.gif" alt="After - 4" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>After - 4</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="After - 5">
+      <span class="asset-visual"><img src="https://i.imgur.com/uCXDGTg.gif" alt="After - 5" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>After - 5</span><b>↗</b></span>
+    </button></div></div><div class="collection-block"><div class="collection-heading"><span class="eyebrow">COLEÇÃO</span><h3>Blufftiler</h3><span class="collection-rule"></span></div><div class="asset-grid gif-assets"><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Bluff - 1">
+      <span class="asset-visual"><img src="https://i.imgur.com/kv1EWDW.gif" alt="Bluff - 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Bluff - 1</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Bluff - 2">
+      <span class="asset-visual"><img src="https://i.imgur.com/FIulKIF.gif" alt="Bluff - 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Bluff - 2</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Bluff - 3">
+      <span class="asset-visual"><img src="https://i.imgur.com/qLhMZAE.gif" alt="Bluff - 3" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Bluff - 3</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Bluff - 4">
+      <span class="asset-visual"><img src="https://i.imgur.com/qLhMZAE.gif" alt="Bluff - 4" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Bluff - 4</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Bluff - 5">
+      <span class="asset-visual"><img src="https://i.imgur.com/qLhMZAE.gif" alt="Bluff - 5" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Bluff - 5</span><b>↗</b></span>
+    </button></div></div><div class="collection-block"><div class="collection-heading"><span class="eyebrow">COLEÇÃO</span><h3>Photoscape</h3><span class="collection-rule"></span></div><div class="asset-grid gif-assets"><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="space - 1">
+      <span class="asset-visual"><img src="https://i.imgur.com/kv1EWDW.gif" alt="space - 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>space - 1</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Space - 2">
+      <span class="asset-visual"><img src="https://i.imgur.com/FIulKIF.gif" alt="Space - 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Space - 2</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Space - 3">
+      <span class="asset-visual"><img src="https://i.imgur.com/qLhMZAE.gif" alt="Space - 3" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Space - 3</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Scape - 4">
+      <span class="asset-visual"><img src="https://i.imgur.com/qLhMZAE.gif" alt="Scape - 4" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Scape - 4</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Space - 5">
+      <span class="asset-visual"><img src="https://i.imgur.com/qLhMZAE.gif" alt="Space - 5" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Space - 5</span><b>↗</b></span>
+    </button></div></div><div class="collection-block"><div class="collection-heading"><span class="eyebrow">COLEÇÃO</span><h3>Canva</h3><span class="collection-rule"></span></div><div class="asset-grid gif-assets"><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Canva - 1">
+      <span class="asset-visual"><img src="https://i.imgur.com/kv1EWDW.gif" alt="Canva - 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Canva - 1</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Canva - 2">
+      <span class="asset-visual"><img src="https://i.imgur.com/FIulKIF.gif" alt="Canva - 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Canva - 2</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Canva - 3">
+      <span class="asset-visual"><img src="https://i.imgur.com/FIulKIF.gif" alt="Canva - 3" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Canva - 3</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Canva - 4">
+      <span class="asset-visual"><img src="https://i.imgur.com/FIulKIF.gif" alt="Canva - 4" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Canva - 4</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Canva - 5">
+      <span class="asset-visual"><img src="https://i.imgur.com/FIulKIF.gif" alt="Canva - 5" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Canva - 5</span><b>↗</b></span>
+    </button></div></div><div class="collection-block"><div class="collection-heading"><span class="eyebrow">COLEÇÃO</span><h3>ADICIONE MAIS GIFS AQUI</h3><span class="collection-rule"></span></div><div class="asset-grid gif-assets"><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="GIF - 1">
+      <span class="asset-visual"><img src="LINK AQUI" alt="GIF - 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>GIF - 1</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="GIF - 2">
+      <span class="asset-visual"><img src="LINK AQUI" alt="GIF - 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>GIF - 2</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="GIF - 3">
+      <span class="asset-visual"><img src="LINK AQUI" alt="GIF - 3" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>GIF - 3</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="GIF - 4">
+      <span class="asset-visual"><img src="LINK AQUI" alt="GIF - 4" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>GIF - 4</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="GIF - 5">
+      <span class="asset-visual"><img src="LINK AQUI" alt="GIF - 5" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>GIF - 5</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="GIF - 6">
+      <span class="asset-visual"><img src="LINK AQUI" alt="GIF - 6" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>GIF - 6</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="GIF - 7">
+      <span class="asset-visual"><img src="LINK AQUI" alt="GIF - 7" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>GIF - 7</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="GIF - 8">
+      <span class="asset-visual"><img src="LINK AQUI" alt="GIF - 8" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>GIF - 8</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="GIF - 9">
+      <span class="asset-visual"><img src="LINK AQUI" alt="GIF - 9" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>GIF - 9</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="GIF - 10">
+      <span class="asset-visual"><img src="LINK AQUI" alt="GIF - 10" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>GIF - 10</span><b>↗</b></span>
+    </button></div></div></div>
+      <button class="back-home" onclick="showView('home')">← VOLTAR AO INÍCIO</button>
+    </section><section class="view" id="view-pcback-gif">
+      <div class="view-top"><div><span class="eyebrow">BIBLIOTECA / PCBACK GIF</span><h1>PCBACK GIF</h1><p>Fundos animados</p></div><span class="view-index">COLLECTION<br><b>15</b></span></div>
+      <div class="assets-scroll"><div class="asset-grid"><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 1">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 1</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 2">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 2</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 3">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 3" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 3</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 4">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 4" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 4</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 5">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 5" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 5</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 6">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 6" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 6</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 7">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 7" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 7</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 8">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 8" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 8</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 9">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 9" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 9</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 10">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 10" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 10</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 11">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 11" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 11</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 12">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 12" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 12</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 13">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 13" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 13</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 14">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 14" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 14</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pcback  GIF - 15">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pcback  GIF - 15" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pcback  GIF - 15</span><b>↗</b></span>
+    </button></div></div>
+      <button class="back-home" onclick="showView('home')">← VOLTAR AO INÍCIO</button>
+    </section><section class="view" id="view-pstyle-gif">
+      <div class="view-top"><div><span class="eyebrow">BIBLIOTECA / PSTYLE GIF</span><h1>PSTYLE GIF</h1><p>Estilos animados</p></div><span class="view-index">COLLECTION<br><b>13</b></span></div>
+      <div class="assets-scroll"><div class="asset-grid"><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 1">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 1</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 2">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 2</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 3">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 3" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 3</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 4">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 4" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 4</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 6">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 6" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 6</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 7">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 7" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 7</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 8">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 8" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 8</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 9">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 9" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 9</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 10">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 10" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 10</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 11">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 11" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 11</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 12">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 12" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 12</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 13">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 13" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 13</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle GIF - 14">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle GIF - 14" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle GIF - 14</span><b>↗</b></span>
+    </button></div></div>
+      <button class="back-home" onclick="showView('home')">← VOLTAR AO INÍCIO</button>
+    </section><section class="view" id="view-fundos">
+      <div class="view-top"><div><span class="eyebrow">BIBLIOTECA / FUNDOS</span><h1>FUNDOS</h1><p>Imagens de fundo</p></div><span class="view-index">COLLECTION<br><b>13</b></span></div>
+      <div class="assets-scroll"><div class="asset-grid"><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 1">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 1</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 2">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 2</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 1">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 1</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 2">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 2</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 6">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 6" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 6</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 7">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 7" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 7</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 8">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 8" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 8</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 9">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 9" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 9</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 10">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 10" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 10</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 11">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 11" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 11</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 12">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 12" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 12</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 13">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 13" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 13</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Fundo - 14">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Fundo - 14" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Fundo - 14</span><b>↗</b></span>
+    </button></div></div>
+      <button class="back-home" onclick="showView('home')">← VOLTAR AO INÍCIO</button>
+    </section><section class="view" id="view-pstyle-static">
+      <div class="view-top"><div><span class="eyebrow">BIBLIOTECA / PSTYLE ESTÁTICO</span><h1>PSTYLE ESTÁTICO</h1><p>Estilos em imagem</p></div><span class="view-index">COLLECTION<br><b>12</b></span></div>
+      <div class="assets-scroll"><div class="asset-grid"><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 1">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 1</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 2">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 2</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 6">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 6" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 6</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 7">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 7" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 7</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 8">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 8" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 8</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 9">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 9" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 9</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 10">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 10" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 10</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 11">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 11" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 11</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 12">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 12" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 12</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 13">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 13" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 13</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 14">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 14" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 14</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="Pstyle Estático - 15">
+      <span class="asset-visual"><img src="LINK AQUI" alt="Pstyle Estático - 15" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>Pstyle Estático - 15</span><b>↗</b></span>
+    </button></div></div>
+      <button class="back-home" onclick="showView('home')">← VOLTAR AO INÍCIO</button>
+    </section><section class="view" id="view-pcback-static">
+      <div class="view-top"><div><span class="eyebrow">BIBLIOTECA / PCBACK ESTÁTICO</span><h1>PCBACK ESTÁTICO</h1><p>Fundos em imagem</p></div><span class="view-index">COLLECTION<br><b>12</b></span></div>
+      <div class="assets-scroll"><div class="asset-grid"><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 1">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 1</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 2">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 2</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 6">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 6" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 6</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 7">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 7" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 7</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 8">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 8" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 8</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 9">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 9" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 9</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 10">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 10" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 10</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 11">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 11" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 11</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 12">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 12" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 12</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 13">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 13" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 13</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 14">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 14" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 14</span><b>↗</b></span>
+    </button><button class="asset-card" type="button" onclick="openZoom(this)" aria-label="PCBack Estático - 15">
+      <span class="asset-visual"><img src="LINK AQUI" alt="PCBack Estático - 15" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('empty')"></span>
+      <span class="asset-meta"><span>PCBack Estático - 15</span><b>↗</b></span>
+    </button></div></div>
+      <button class="back-home" onclick="showView('home')">← VOLTAR AO INÍCIO</button>
+    </section>
+  <div class="footer">GALERIA EXCLUSIVA 2026 · BY DESIGNER TOMMY (1533393338)</div>
+</main>
 </div>
-
-<div id="splash-screen">
-<div class="splash-content">
-<div class="splash-mark"><span>W</span></div>
-<p class="splash-caption">WRS · Digital Design</p>
-<button class="btn-enter" onclick="enterGallery()">Enter</button>
-</div>
-</div>
-
-<div id="copyright-alert" class="copy-alert">
-<h3>COPYRIGHT - ACESSO PROIBIDO</h3>
-</div>
-
-<div class="wrapper" id="main-wrapper">
-
-<!-- PÁGINA PRINCIPAL -->
-<div class="page">
-<div class="container">
-
-<div class="header-main">
-<img src="https://i.imgur.com/Z8OtVir.jpeg" class="user-photo">
-<div style="display:flex;flex-direction:column;align-items:flex-start">
-<h1 class="main-title">GALERIA</h1>
-<span style="font-size:.6rem;color:#fff;letter-spacing:2px;font-weight:bold;margin-top:-3px;text-shadow:0 0 5px #fff,0 0 10px #fff">ID: 1533393338</span>
-</div>
-</div>
-
-<div class="content-scroll gallery-grid">
-
-<div class="item" onclick="navigate(1)">
-<strong>GIFS</strong>
-<span>ANIMAÇÕES E MODELOS</span>
-</div>
-
-<div class="item" onclick="navigate(2)">
-<strong>FUNDOS</strong>
-<span>IMAGENS DE FUNDO</span>
-</div>
-
-<div class="item" onclick="navigate(3)">
-<strong>PSTYLE GIF</strong>
-<span>ESTILOS ANIMADOS</span>
-</div>
-
-<div class="item" onclick="navigate(4)">
-<strong>PSTYLE ESTÁTICO</strong>
-<span>ESTILOS EM IMAGEM</span>
-</div>
-
-<div class="item" onclick="navigate(5)">
-<strong>PCBACK GIF</strong>
-<span>FUNDOS ANIMADOS</span>
-</div>
-
-<div class="item" onclick="navigate(6)">
-<strong>PCBACK ESTÁTICO</strong>
-<span>FUNDOS EM IMAGEM</span>
-</div>
-
-</div>
-
-<!-- PLAYER DE MÚSICA -->
-<div class="item item-player" style="margin-top:10px;aspect-ratio:auto;width:100%;height:auto;min-height:112px;cursor:default;display:flex;flex-direction:column;gap:10px;box-sizing:border-box">
-
-<strong>MUSIC PLAYER</strong>
-
-<div id="music-player">
-
-<!-- O NOME DA MÚSICA PASSA NESTA FAIXA MENOR -->
-<div class="song-marquee-container">
-<div id="current-song">---</div>
-</div>
-
-<div class="player-controls">
-<button class="p-btn" onclick="prevSong()">❮</button>
-<button class="p-btn" id="play-btn" onclick="playPause()">Pause</button>
-<button class="p-btn" onclick="nextSong()">❯</button>
-<button class="p-btn" id="vol-btn" onclick="toggleVolume()">Vol: 100%</button>
-</div>
-
-</div>
-</div>
-
-</div>
-</div>
-
-<!-- GALERIA DE GIFS -->
-<div class="page">
-<div class="container">
-<h2 style="font-size:.9rem">GALERIA DE GIFS</h2>
-<div class="content-scroll">
-
-<div class="marquee-box">
-<div class="marquee-text">Modelos - AfterEffects</div>
-</div>
-
-<div class="gif-grid">
-
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/kv1EWDW.gif"></div><span>After - 1</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/FIulKIF.gif"></div><span>After - 2</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/qLhMZAE.gif"></div><span>After - 3</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/R9nl6Ch.gif"></div><span>After - 4</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/uCXDGTg.gif"></div><span>After - 5</span></div>
-
-</div>
-
-<div class="marquee-box">
-<div class="marquee-text">Modelos - Blufftiler</div>
-</div>
-
-<div class="gif-grid">
-
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/kv1EWDW.gif"></div><span>Bluff - 1</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/FIulKIF.gif"></div><span>Bluff - 2</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/qLhMZAE.gif"></div><span>Bluff - 3</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/qLhMZAE.gif"></div><span>Bluff - 4</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/qLhMZAE.gif"></div><span>Bluff - 5</span></div>
-
-</div>
-
-<div class="marquee-box">
-<div class="marquee-text">Modelos - Photoscape</div>
-</div>
-
-<div class="gif-grid">
-
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/kv1EWDW.gif"></div><span>space - 1</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/FIulKIF.gif"></div><span>Space - 2</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/qLhMZAE.gif"></div><span>Space - 3</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/qLhMZAE.gif"></div><span>Scape - 4</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/qLhMZAE.gif"></div><span>Space - 5</span></div>
-
-</div>
-
-<div class="marquee-box">
-<div class="marquee-text">Modelos - Canva</div>
-</div>
-
-<div class="gif-grid">
-
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/kv1EWDW.gif"></div><span>Canva - 1</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/FIulKIF.gif"></div><span>Canva - 2</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/FIulKIF.gif"></div><span>Canva - 3</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/FIulKIF.gif"></div><span>Canva - 4</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="https://i.imgur.com/FIulKIF.gif"></div><span>Canva - 5</span></div>
-
-</div>
-
-<div class="marquee-box">
-<div class="marquee-text">ADICIONE MAIS GIFS AQUI</div>
-</div>
-
-<div class="gif-grid">
-
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="LINK AQUI"></div><span>GIF - 1</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="LINK AQUI"></div><span>GIF - 2</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="LINK AQUI"></div><span>GIF - 3</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="LINK AQUI"></div><span>GIF - 4</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="LINK AQUI"></div><span>GIF - 5</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="LINK AQUI"></div><span>GIF - 6</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="LINK AQUI"></div><span>GIF - 7</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="LINK AQUI"></div><span>GIF - 8</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="LINK AQUI"></div><span>GIF - 9</span></div>
-<div class="gif-card" onclick="openZoom(this)"><div class="gif-img-box"><img src="LINK AQUI"></div><span>GIF - 10</span></div>
-
-</div>
-</div>
-
-<button class="btn-back" onclick="navigate(0)">VOLTAR</button>
-</div>
-</div>
-
-<!-- GALERIA PCBACK GIF -->
-<div class="page">
-<div class="container">
-<h2 style="font-size:.9rem">GALERIA DE PCBACK GIF</h2>
-<div class="content-scroll">
-<div class="pcback-list">
-
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 1</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 2</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 3</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 4</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 5</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 6</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 7</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 8</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 9</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 10</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 11</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 12</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 13</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 14</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pcback  GIF - 15</span></div>
-
-</div>
-</div>
-<button class="btn-back" onclick="navigate(0)">VOLTAR</button>
-</div>
-</div>
-
-<!-- GALERIA PSTYLE GIF -->
-<div class="page">
-<div class="container">
-<h2 style="font-size:.9rem">GALERIA DE PSTYLE GIF</h2>
-<div class="content-scroll">
-<div class="pcback-list">
-
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 1</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 2</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 3</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 4</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 6</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 7</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 8</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 9</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 10</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 11</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 12</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 13</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle GIF - 14</span></div>
-
-</div>
-</div>
-<button class="btn-back" onclick="navigate(0)">VOLTAR</button>
-</div>
-</div>
-
-<!-- GALERIA DE FUNDOS -->
-<div class="page">
-<div class="container">
-<h2 style="font-size:.9rem">GALERIA DE FUNDOS</h2>
-<div class="content-scroll">
-<div class="pcback-list">
-
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 1</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 2</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 1</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 2</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 6</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 7</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 8</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 9</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 10</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 11</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 12</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 13</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Fundo - 14</span></div>
-
-</div>
-</div>
-<button class="btn-back" onclick="navigate(0)">VOLTAR</button>
-</div>
-</div>
-
-<!-- GALERIA PSTYLE ESTÁTICO -->
-<div class="page">
-<div class="container">
-<h2 style="font-size:.9rem">GALERIA DE PSTYLE ESTÁTICO</h2>
-<div class="content-scroll">
-<div class="pcback-list">
-
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 1</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 2</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 6</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 7</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 8</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 9</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 10</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 11</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 12</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 13</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 14</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>Pstyle Estático - 15</span></div>
-
-</div>
-</div>
-<button class="btn-back" onclick="navigate(0)">VOLTAR</button>
-</div>
-</div>
-
-<!-- GALERIA PCBACK ESTÁTICO -->
-<div class="page">
-<div class="container">
-<h2 style="font-size:.9rem">GALERIA DE PCBACK ESTÁTICO</h2>
-<div class="content-scroll">
-<div class="pcback-list">
-
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 1</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 2</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 6</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 7</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 8</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 9</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 10</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 11</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 12</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 13</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 14</span></div>
-<div class="pcback-card" onclick="openZoom(this)"><div class="pcback-img-box"><img src="LINK AQUI"></div><span>PCBack Estático - 15</span></div>
-
-</div>
-</div>
-<button class="btn-back" onclick="navigate(0)">VOLTAR</button>
-</div>
-</div>
-
-</div>
-
-<div class="footer-credits">
-<span class="footer-text">Galeria Exclusiva 2026 - By: Designer Tommy (1533393338)</span>
-</div>
-
+<div id="zoom-overlay" onclick="closeZoom()"><button class="zoom-close" onclick="closeZoom();event.stopPropagation()">×</button><img id="zoomed-img" src="" alt="Visualização ampliada"></div>
+<div id="copyright-alert" class="copy-alert">COPYRIGHT · ACESSO PROIBIDO</div>
 <script>
-const playlist=[
-{
-name:"Avicii - Without You (Sound Rush Hardstyle Bootleg",
-url:"https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"
-},
-{
-name:"Billie Eilish - Bad Guy (Tiesto Remix)",
-url:"https://www.dropbox.com/scl/fi/5egzcbhoow3h4u0csxp5s/Billie-Eilish-Bad-Guy-Ti-sto-Remix.mp3?rlkey=2p7vsfo6lv8oxmis7iv1nih2f&st=2ldonj76&raw=1"
-}
-];
-
-let currentTrack=0;
-const audio=new Audio();
-let volState=2;
-audio.volume=1;
-
-function loadTrack(i){
-currentTrack=i;
-audio.src=playlist[i].url;
-document.getElementById('current-song').innerText=playlist[i].name;
-}
-
-function enterGallery(){
+const playlist=[{"name": "Avicii - Without You (Sound Rush Hardstyle Bootleg", "url": "https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"}, {"name": "Billie Eilish - Bad Guy (Tiesto Remix)", "url": "https://www.dropbox.com/scl/fi/5egzcbhoow3h4u0csxp5s/Billie-Eilish-Bad-Guy-Ti-sto-Remix.mp3?rlkey=2p7vsfo6lv8oxmis7iv1nih2f&st=2ldonj76&raw=1"}];
+let currentTrack=0,volState=2;
+const audio=new Audio();audio.volume=1;
+function loadTrack(i){currentTrack=i;audio.src=playlist[i].url;document.getElementById('current-song').textContent=playlist[i].name;}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+id));document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const active=document.querySelector('.nav-link[data-view="'+id+'"]');document.getElementById('crumb-current').textContent=id==='home'?'INÍCIO':(active?active.textContent.trim():id.toUpperCase());window.scrollTo({top:0,behavior:'smooth'});}
+function nextSong(){currentTrack=(currentTrack+1)%playlist.length;loadTrack(currentTrack);audio.play().then(()=>document.getElementById('play-btn').textContent='PAUSAR').catch(()=>{});}
+function prevSong(){currentTrack=(currentTrack-1+playlist.length)%playlist.length;loadTrack(currentTrack);audio.play().then(()=>document.getElementById('play-btn').textContent='PAUSAR').catch(()=>{});}
+function playPause(){const b=document.getElementById('play-btn');if(audio.paused){audio.play().then(()=>b.textContent='PAUSAR').catch(()=>{});}else{audio.pause();b.textContent='REPRODUZIR';}}
+function toggleVolume(){volState=(volState+1)%3;audio.volume=volState===0?0:volState===1?.5:1;document.getElementById('vol-btn').textContent=volState===0?'MUDO':volState===1?'VOL 50%':'VOL 100%';}
+audio.onended=nextSong;
+function openZoom(el){const img=el.querySelector('img');if(img&&img.src&&!img.parentElement.classList.contains('empty')){document.getElementById('zoomed-img').src=img.src;document.getElementById('zoom-overlay').classList.add('open');}}
+function closeZoom(){document.getElementById('zoom-overlay').classList.remove('open');document.getElementById('zoomed-img').src='';}
+function showCopyright(){const a=document.getElementById('copyright-alert');a.classList.add('show');setTimeout(()=>a.classList.remove('show'),1800);}
+(function(){document.addEventListener('contextmenu',e=>{e.preventDefault();showCopyright();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeZoom();if((e.ctrlKey&&['u','s','c'].includes(e.key.toLowerCase()))||e.key==='F12'){e.preventDefault();showCopyright();}});})();
 loadTrack(0);
-const playRequest=audio.play();
-
-if(playRequest&&typeof playRequest.catch==='function'){
-playRequest.then(()=>{
-document.getElementById('play-btn').innerText='Pause';
-}).catch(err=>console.log('Não foi possível iniciar a música:',err));
-}
-
-document.body.classList.add('loaded');
-}
-
-audio.onended=function(){
-nextSong();
-};
-
-function nextSong(){
-currentTrack=(currentTrack+1)%playlist.length;
-loadTrack(currentTrack);
-audio.play().catch(()=>{});
-}
-
-function prevSong(){
-currentTrack=(currentTrack-1+playlist.length)%playlist.length;
-loadTrack(currentTrack);
-audio.play().catch(()=>{});
-}
-
-function playPause(){
-const b=document.getElementById('play-btn');
-
-if(audio.paused){
-audio.play().then(()=>b.innerText='Pause').catch(()=>{});
-}else{
-audio.pause();
-b.innerText='Play';
-}
-}
-
-function toggleVolume(){
-const b=document.getElementById('vol-btn');
-volState=(volState+1)%3;
-
-if(volState===0){
-audio.volume=0;
-b.innerText='Mudo';
-}else if(volState===1){
-audio.volume=.5;
-b.innerText='Vol: 50%';
-}else{
-audio.volume=1;
-b.innerText='Vol: 100%';
-}
-}
-
-function navigate(i){
-document.getElementById('main-wrapper').style.transform=`translateX(-${i*100}vw)`;
-}
-
-function togglePlayer(){
-const p=document.getElementById('music-player');
-p.style.display=p.style.display==='block'?'none':'block';
-}
-
-function openZoom(el){
-const img=el.querySelector('img');
-
-if(img){
-document.getElementById('zoomed-img').src=img.src;
-document.getElementById('zoom-overlay').style.display='flex';
-}
-}
-
-function closeZoom(){
-document.getElementById('zoom-overlay').style.display='none';
-document.getElementById('zoomed-img').src='';
-}
-
-function showCopyright(){
-const alert=document.getElementById('copyright-alert');
-alert.classList.add('show');
-setTimeout(()=>alert.classList.remove('show'),2000);
-}
-
-(function(){
-const style=document.createElement('style');
-style.innerHTML='*{-webkit-user-select:none!important;user-select:none!important}';
-document.head.appendChild(style);
-
-document.addEventListener('contextmenu',e=>{
-e.preventDefault();
-showCopyright();
-});
-
-document.addEventListener('keydown',e=>{
-if((e.ctrlKey&&(e.key.toLowerCase()==='u'||e.key.toLowerCase()==='s'||e.key.toLowerCase()==='c'))||e.key==='F12'){
-e.preventDefault();
-showCopyright();
-}
-});
-})();
 </script>
-
 </body>
 </html>
